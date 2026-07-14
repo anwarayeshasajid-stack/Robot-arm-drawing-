@@ -52,7 +52,8 @@ def draw_path(mc, drawing, stride=1):
     width = drawing["width"]
     height = drawing["height"]
     strokes = drawing["strokes"][::stride]
-    print(f"Drawing {len(strokes)} strokes (of {len(drawing['strokes'])} total)")
+    total = len(drawing["strokes"])
+    print("Drawing {0} strokes (of {1} total)".format(len(strokes), total))
 
     last_end = None
     for i, stroke in enumerate(strokes):
@@ -71,7 +72,7 @@ def draw_path(mc, drawing, stride=1):
         last_end = end
 
         if i % 50 == 0:
-            print(f"  stroke {i}/{len(strokes)}")
+            print("  stroke {0}/{1}".format(i, len(strokes)))
 
     if last_end is not None:
         mc.send_coords(lift(last_end), TRAVEL_SPEED, MODE)
@@ -104,4 +105,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
